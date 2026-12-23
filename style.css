@@ -1,0 +1,54 @@
+:root{--ink:#211d27;--paper:#fbf8f2;--plum:#3f3a78;--lilac:#e7e3f2;--price:#a3322d}
+*{box-sizing:border-box;margin:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.1}
+header{background:var(--ink);color:var(--paper);padding:56px 6%}
+header h1{font-size:clamp(2.4rem,6vw,4.5rem);max-width:12ch;margin:12px 0 18px}
+.btn{display:inline-block;border:0;border-radius:40px;padding:11px 24px;background:var(--plum);color:#fff;font:inherit;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.6}
+header .btn{background:var(--paper);color:var(--ink);margin-top:20px}
+section{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;padding:48px 6%;border-bottom:1px solid #ddd}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+img{max-width:100%;display:block}
+.grid img,.ref img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips button{border:0;border-radius:30px;padding:6px 15px;background:#eeeae2;font:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--plum);color:#fff}
+.ref{background:var(--lilac);padding:18px;margin-top:8px}
+.ref .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.missing{padding:20px;background:#eeeae2;font-size:.8rem;word-break:break-all}
+.price{color:var(--price);font-weight:700;margin:8px 0}
+main.pay{max-width:480px;margin:24px auto;padding:24px;background:var(--lilac);position:relative}
+.close{position:absolute;right:14px;top:8px;font-size:2rem;color:var(--ink);text-decoration:none}
+.qr{width:240px;margin:14px auto}
+label{display:block;margin:12px 0}
+input,textarea{width:100%;padding:10px;font:inherit;border:1px solid #aaa;border-radius:6px}
+@media(max-width:760px){section{grid-template-columns:1fr}}
+
+/* Professional theme */
+:root{--ink:#14213d;--paper:#fff;--plum:#14213d;--lilac:#f3f5f8;--price:#8a5a00;--line:#dfe3ea;--gold:#c99a3b}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 6%;background:#fff;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;margin-right:20px}
+nav .brand{font:1.5rem 'DM Serif Display',Georgia,serif}
+header{background:var(--ink);color:#fff;padding:80px 6%;border-bottom:4px solid var(--gold)}
+header h1{max-width:18ch}
+header .btn{background:var(--gold);color:var(--ink);font-weight:700}
+section{padding:64px 6%;border-color:var(--line);max-width:1300px;margin:auto}
+h2{font-size:2.1rem}
+.btn{border-radius:6px}
+.btn:hover{filter:brightness(1.2)}
+.chips button{background:#fff;border:1px solid var(--line);border-radius:6px}
+.chips button[aria-pressed=true]{border-color:var(--ink)}
+.ref,main.pay{border:1px solid var(--line);border-radius:10px}
+.grid img,.ref img,.qr{border-radius:6px}
+input,textarea{background:#fff;border-color:var(--line)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:28px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hero img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px}
+@media(max-width:760px){header{grid-template-columns:1fr}}
+.back{padding:6px 16px;margin-bottom:16px}
+.ref .pics{grid-template-columns:1fr 1fr}.ref .pics img{object-fit:contain;background:#fff}

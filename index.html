@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="style.css">
+<title>designwear</title>
+</head>
+<body>
+<nav><a class="brand" href="index.html">designwear</a><span><a href="index.html#men">Men</a><a href="index.html#women">Women</a><a href="index.html#children">Children</a></span></nav>
+<header>
+<div>
+  <p>designwear clothing design catalogue</p>
+  <h1>Find your next favourite design.</h1>
+  <p>Explore clothing samples for men, women and children.</p>
+  <a class="btn" href="#collections">Explore collections</a>
+</div>
+<div class="hero"><img src="design_world/theme/theme_1.png" alt="Men's clothing"><img src="design_world/theme/theme_2.png" alt="Women's clothing"><img src="design_world/theme/theme_3.png" alt="Children's clothing"></div>
+</header>
+<div id="collections"></div>
+<script>
+// Each entry is [label, file names in design_world/<group>/category/]. Edit names to match your files.
+const series = (prefix, n) => Array.from({length: n}, (_, i) => prefix + '_' + (i + 1) + '.png');
+const four = (label, slug) => [label, series(slug, 4)];
+const data = {
+  men: { title: "Men's collection", samples: series('man', 6), cats: [
+    four('T-Shirt','m_t_shirt'), ['Polo Shirt', ['m_polo_shirt.png', ...series('m_polo_shirt', 4).slice(1)]],
+    four('Formal Shirt','man_formal_shirt'), ['Hoodie', ['hoodie_1.png','Hoodie_2.png','hoodie_3.png','hoodie_4.png']],
+    four('Denim Jacket','denim_jacket'), four('Sweatshirt','sweat_shirt'), four('Kurta','kurta'),
+    four('Blazer','blazer'), four('Vest','vest'), four('Sweater','sweater')]},
+  women: { title: "Women's collection", samples: series('woman', 6), cats: [
+    four('T-Shirt','t_shirt'), four('Crop Top','crop_top'), four('Blouse','blouse'), four('Maxi Dress','maxi_dress'),
+    four('Midi Dress','midi_dress'), four('Jumpsuit','jumpsuit'), four('Tunic','tunic'), four('Hoodie','hoodie'),
+    four('Cardigan','cardigan'), four('Saree','saree')]},
+  children: { title: "Children's collection", samples: series('child', 4), cats: [
+    four('T-Shirt','t_shirt'), four('Polo Shirt','polo_shirt'), four('Sweatshirt','sweat_shirt'),
+    four('Denim Jacket','denim_jacket'), four('Frock','frock'), four('Dungarees','dungarees'), four('Hoodie','hoodie'),
+    four('Shorts','shorts'), four('Kurta-Pajama','kurta_pajama'), four('Party Gown','party_gown')]}
+};
+function picture(src, alt) {
+  const img = new Image();
+  img.alt = alt;
+  img.onerror = () => { const d = document.createElement('div'); d.className = 'missing'; d.textContent = 'Add image: ' + src; img.replaceWith(d); };
+  img.src = src;
+  return img;
+}
+for (const [group, c] of Object.entries(data)) {
+  const s = document.createElement('section');
+  s.id = group;
+  s.innerHTML = `<div class="grid"></div><div><h2>${c.title}</h2><div class="chips"></div>
+    <div class="ref"><h3></h3><div class="pics"></div><p class="price">Rs. 1098/- per design</p><a class="btn">Buy design</a></div></div>`;
+  const find = q => s.querySelector(q);
+  c.samples.forEach(f => find('.grid').append(picture(`design_world/${group}/${f}`, c.title + ' sample')));
+  c.cats.forEach(([label, files], i) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = () => {
+      s.querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const name = `${c.title.split("'")[0]} ${label}`;
+      find('h3').textContent = name + ' design reference';
+      find('.pics').replaceChildren(...files.map(f => picture(`design_world/${group}/category/${f}`, name)));
+      find('.ref .btn').href = 'payment.html?item=' + encodeURIComponent(name);
+    };
+    find('.chips').append(b);
+    if (i === 0) b.click();
+  });
+  document.getElementById('collections').append(s);
+}
+</script>
+<footer>designwear clothing design catalogue</footer>
+</body>
+</html>

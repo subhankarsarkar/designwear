@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="style.css">
+<title>Payment | designwear</title>
+</head>
+<body>
+<nav><a class="brand" href="index.html">designwear</a><span><a href="index.html#men">Men</a><a href="index.html#women">Women</a><a href="index.html#children">Children</a></span></nav>
+<main class="pay">
+  <a class="btn back" href="index.html">&larr; Back</a>
+  <a class="close" href="index.html" aria-label="Close and return to catalogue">&times;</a>
+  <h2>Complete your purchase</h2>
+  <p id="item"></p>
+  <p class="price">Rs. 1098/- per design</p>
+  <p>Scan with PhonePe and pay, then fill in your details.</p>
+  <img class="qr" src="subhankar_sarkar.png" alt="PhonePe payment QR code">
+  <form id="buy">
+    <label>Name *<input name="Name" required pattern=".*\S.*"></label>
+    <label>Address *<textarea name="Address" rows="3" required></textarea></label>
+    <label>Contact No *<input name="Contact" type="tel" required pattern="(\+91[ ]?)?[6-9][0-9]{9}" title="10-digit mobile number"></label>
+    <label>Email (optional)<input name="Email" type="email"></label>
+    <label>PhonePe transaction ID (optional)<input name="Transaction ID"></label>
+    <button class="btn">Complete buy</button>
+    <p id="status" role="status"></p>
+    <a id="done" class="btn" href="index.html" hidden>&larr; Back to catalogue</a>
+  </form>
+</main>
+<script>
+// Paste the access key that Web3Forms emails to sarkar.subhankar@gmail.com
+const ACCESS_KEY = 'de1b8356-9733-42bd-a6a6-819ad5a197a0';
+const item = new URLSearchParams(location.search).get('item') || 'Not selected';
+document.getElementById('item').textContent = 'Design: ' + item;
+const form = document.getElementById('buy'), status = document.getElementById('status');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (ACCESS_KEY === 'YOUR_ACCESS_KEY_HERE') {
+    status.textContent = 'Not sent: the Web3Forms access key is missing in payment.html.';
+    return;
+  }
+  document.getElementById('done').hidden = true;
+  const button = form.querySelector('button');
+  button.disabled = true;
+  status.textContent = 'Sending…';
+  const time = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+  const body = { access_key: ACCESS_KEY, subject: 'New buy ' + time, Design: item, Amount: 'Rs. 1098', ...Object.fromEntries(new FormData(form)) };
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(20000)
+    });
+    const result = await res.json();
+    if (!result.success) throw new Error(result.message);
+    form.reset();
+    status.textContent = 'Thank you. Your buy request has been sent.';
+    document.getElementById('done').hidden = false;
+    button.disabled = false;
+  } catch (error) {
+    status.textContent = 'We could not confirm your request was sent (' + error.message + '). Please try again. Do not pay a second time.';
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
